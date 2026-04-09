@@ -6,7 +6,42 @@
     <title>Zoologico</title>
 </head>
 <body>
+
+<div id="login-container">
+
+    <h2>Inicio de Sesión</h2>
+
+    <input type="text" id="username" placeholder="Usuario (ej. admin)">
+    <input type="password" id="password" placeholder="Contraseña (ej. admin123)">
+
+    <button id="btnLogin">Ingresar</button>
+
+    <p id="errorLogin" style="color: red; display: none;">Credenciales incorrectas</p>
+
+</div>
+
+<div id="zoo-container" style="display: none;">
+
+    <h2>Zoológico Nacional</h2>
+    <p>Bienvenido: <span id="userInfo">Cargando...</span></p>
+    <button id="btnLogout">Cerrar Sesión</button>
     
+    <hr>
+    
+    <!-- Zona de administrador -->
+    <div id="adminPanel" style="display: none;">
+        <h3>Agregar Animal</h3>
+        <!-- Luego acá pondremos el formulario para crear un animal -->
+        <button id="btnAgregarPrueba">Agregar León de prueba</button>
+    </div>
+
+    <!-- Lista de Animales (Para todos) -->
+    <h3>Lista de Animales</h3>
+    <ul id="listaAnimales">
+        <!-- Aquí se agregarán los <li> desde Javascript -->
+    </ul>
+</div>
+
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

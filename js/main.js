@@ -1,43 +1,88 @@
-// main.js — Punto de entrada
+import { login, logout, obtenerUsuarioActual, verificarSesion, crearCuenta } from "./services/authService.js";
 
-import Zoologico from "./clases/Zoologico.js";
-import { crearCuenta, login, logout, obtenerUsuarioActual, verificarSesion } from "./services/authService.js";
-import { obtenerAnimales, crearAnimal, eliminarAnimal, crearObjetoAnimal } from "./services/animalService.js";
-
-// --- 1. USUARIOS ---
+// --- Crear cuentas de prueba por si se borró el localStorage ---
 crearCuenta(1, "admin", "admin123", "administrador");
 crearCuenta(2, "visitante", "visit123", "visitante");
 
-const usuario = login("admin", "admin123");
-console.log("Sesión activa logueada como:", obtenerUsuarioActual().username);
+// --- 1. CAPTURAR ELEMENTOS DEL DOM ---
+// Contenedores principales
+const loginContainer = document.getElementById("login-container");
+const zooContainer = document.getElementById("zoo-container");
+const adminPanel = document.getElementById("adminPanel");
 
-// --- 2. ANIMALES EN LOCALSTORAGE ---
-crearAnimal({ id: 1, nombre: "León", especie: "Panthera leo", claseAnimal: "Mamífero", tipoPelaje: "corto" });
-crearAnimal({ id: 2, nombre: "Águila Real", especie: "Aquila chrysaetos", claseAnimal: "Ave", tamañoPico: "grande" });
-crearAnimal({ id: 3, nombre: "Cocodrilo", especie: "Crocodylus niloticus", claseAnimal: "Reptil", temperaturaCorporal: "variable" });
+// Elementos del Login
+const inputUsername = document.getElementById("username");
+const inputPassword = document.getElementById("password");
+const btnLogin = document.getElementById("btnLogin");
+const errorLogin = document.getElementById("errorLogin");
 
-// --- 3. CREAR ZOOLÓGICO ---
-const datosAnimales = obtenerAnimales();
-const objetosAnimales = [];
+// Elementos del Panel del Zoo
+const userInfo = document.getElementById("userInfo");
+const btnLogout = document.getElementById("btnLogout");
 
-for (let i = 0; i < datosAnimales.length; i++) {
-    const objeto = crearObjetoAnimal(datosAnimales[i]);
-    if (objeto !== null) objetosAnimales.push(objeto);
+
+// --- 2. FUNCIONES DE INTERFAZ ---
+
+function mostrarPanelCorrecto() {
+    // Revisamos si hay sesión para saber qué mostrar
+    if (verificarSesion()) {
+        const usuario = obtenerUsuarioActual();
+        
+        // Ocultar login, mostrar zoo
+        loginContainer.style.display = "none";
+        zooContainer.style.display = "block";
+        
+        // Poner el nombre del usuario en el texto
+        userInfo.innerText = usuario.username;
+        
+        // ¡LA MAGIA DE LOS ROLES!
+        if (usuario.rol === "administrador") {
+            adminPanel.style.display = "block"; // Se muestra a los admins
+        } else {
+            adminPanel.style.display = "none";  // Se oculta a los visitantes
+        }
+    } else {
+        // No hay sesión: mostrar login, ocultar zoo
+        loginContainer.style.display = "block";
+        zooContainer.style.display = "none";
+        adminPanel.style.display = "none";
+    }
 }
 
-const miZoologico = new Zoologico("Zoológico Nacional", objetosAnimales);
 
-// --- 4. USO DEL ZOOLÓGICO ---
-console.log("\n--- Info del Zoo ---");
-miZoologico.mostrarInfo();
-miZoologico.listarAnimales();
+// --- 3. EVENTOS (CLICS) ---
 
-const aguila = miZoologico.buscarAnimal(2);
-if (aguila) aguila.volar();
+// Evento para iniciar sesión
+btnLogin.addEventListener("click", function() {
+    const usuarioTexto = inputUsername.value;
+    const passwordTexto = inputPassword.value;
+    
+    // Intentamos hacer login
+    const usuarioLogueado = login(usuarioTexto, passwordTexto);
+    
+    if (usuarioLogueado) {
+        // Login correcto: escondemos error y actualizamos pantalla
+        errorLogin.style.display = "none";
+        mostrarPanelCorrecto();
+    } else {
+        // Login fallido: mostramos el error
+        errorLogin.style.display = "block";
+    }
+});
 
-eliminarAnimal(3);
-miZoologico.eliminarAnimal(3);
+// Evento para cerrar sesión
+btnLogout.addEventListener("click", function() {
+    logout();
+    
+    // Limpiamos los campos para cuando vuelvan al login
+    inputUsername.value = "";
+    inputPassword.value = "";
+    
+    // Actualizamos la pantalla (esto lo mandará al login)
+    mostrarPanelCorrecto();
+});
 
-// --- 5. LOGOUT ---
-logout();
 
+// --- 4. ARRANQUE INICIAL ---
+// Al recargar la página, miramos qué pantalla mostrar
+mostrarPanelCorrecto();
