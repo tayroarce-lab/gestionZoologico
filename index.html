@@ -1,47 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zoologico</title>
+    <title>Zoológico</title>
+    <link rel="stylesheet" href="styles/styles.css">
 </head>
 <body>
 
-<div id="login-container">
-
+<div id="login-container" class="container">
     <h2>Inicio de Sesión</h2>
-
-    <input type="text" id="username" placeholder="Usuario (ej. admin)">
+    <input type="text" id="username" placeholder="Usuario (ej. admin o visitante)">
     <input type="password" id="password" placeholder="Contraseña (ej. admin123)">
-
-    <button id="btnLogin">Ingresar</button>
-
+    <button id="btnLogin" class="btn">Ingresar</button>
     <p id="errorLogin" style="color: red; display: none;">Credenciales incorrectas</p>
-
 </div>
 
-<div id="zoo-container" style="display: none;">
-
-    <h2>Zoológico Nacional</h2>
-    <p>Bienvenido: <span id="userInfo">Cargando...</span></p>
-    <button id="btnLogout">Cerrar Sesión</button>
-    
-    <hr>
+<div id="zoo-container" class="container" style="display: none;">
+    <div class="header">
+        <h2>Zoológico Nacional</h2>
+        <p>Bienvenido: <strong id="userInfo">Cargando...</strong></p>
+        <button id="btnLogout" class="btn btn-secondary">Cerrar Sesión</button>
+    </div>
     
     <!-- Zona de administrador -->
-    <div id="adminPanel" style="display: none;">
-        <h3>Agregar Animal</h3>
-        <!-- Luego acá pondremos el formulario para crear un animal -->
-        <button id="btnAgregarPrueba">Agregar León de prueba</button>
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <h3 id="formTitle">Agregar / Editar Animal</h3>
+        <form id="animalForm">
+            <input type="hidden" id="animalId">
+            <input type="text" id="animalNombre" placeholder="Nombre" required>
+            <input type="text" id="animalEspecie" placeholder="Especie" required>
+            <select id="animalClase" required>
+                <option value="">Seleccione Clase...</option>
+                <option value="Mamífero">Mamífero</option>
+                <option value="Ave">Ave</option>
+                <option value="Reptil">Reptil</option>
+            </select>
+
+            <div id="extraFields">
+                <input type="text" id="extraInputValue" placeholder="Atributo específico" style="display:none;">
+            </div>
+
+            <button type="submit" id="btnGuardarAnimal" class="btn btn-primary">Guardar Animal</button>
+            <button type="button" id="btnCancelarEdicion" class="btn btn-secondary" style="display:none;">Cancelar</button>
+        </form>
     </div>
 
     <!-- Lista de Animales (Para todos) -->
     <h3>Lista de Animales</h3>
-    <ul id="listaAnimales">
-        <!-- Aquí se agregarán los <li> desde Javascript -->
-    </ul>
+    <div id="listaAnimales" class="animal-list">
+        <!-- Aquí se agregarán los items desde Javascript -->
+    </div>
 </div>
 
-    <script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
