@@ -4,15 +4,15 @@ import Mamifero from "../clases/Mamifero.js";
 import Ave from "../clases/Ave.js";
 import Reptil from "../clases/Reptil.js";
 
-const CLAVE_ANIMALES = "animales";
+const claveAnimales = "animales";
 
 export function guardarAnimales(animales) {
-    localStorage.setItem(CLAVE_ANIMALES, JSON.stringify(animales));
+    localStorage.setItem(claveAnimales, JSON.stringify(animales));
 }
 
 // Retorna animales guardados o un array vacío
 export function obtenerAnimales() {
-    const datos = localStorage.getItem(CLAVE_ANIMALES);
+    const datos = localStorage.getItem(claveAnimales);
     return datos ? JSON.parse(datos) : [];
 }
 

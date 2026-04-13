@@ -6,8 +6,8 @@ crearCuenta(1, "admin", "admin123", "administrador");
 crearCuenta(2, "visitante", "visit123", "visitante");
 
 // --- 1. CAPTURAR ELEMENTOS DEL DOM ---
-const loginContainer = document.getElementById("login-container");
-const zooContainer = document.getElementById("zoo-container");
+const loginContainer = document.getElementById("loginContainer");
+const zooContainer = document.getElementById("zooContainer");
 const adminPanel = document.getElementById("adminPanel");
 
 const inputUsername = document.getElementById("username");
@@ -80,12 +80,12 @@ function renderizarAnimales() {
         }
 
         const card = document.createElement("div");
-        card.className = "animal-card";
+        card.className = "animalCard";
         
         card.innerHTML = `
             <div>
                 <strong>${objAnimal.getNombre()}</strong> (${objAnimal.getEspecie()})
-                <span class="badge badge-${dataAnimal.claseAnimal.toLowerCase().replace("í", "i")}">${objAnimal.getClaseAnimal()}</span>
+                <span class="badge badge${dataAnimal.claseAnimal.replace("í", "i")}">${objAnimal.getClaseAnimal()}</span>
                 <p>${extraData}</p>
             </div>
         `;
@@ -95,12 +95,12 @@ function renderizarAnimales() {
             actions.className = "actions";
             
             const btnEdit = document.createElement("button");
-            btnEdit.className = "btn btn-info btn-sm";
+            btnEdit.className = "btn btnInfo btnSm";
             btnEdit.innerText = "Editar";
             btnEdit.onclick = () => cargarDatosEdicion(dataAnimal);
             
             const btnDelete = document.createElement("button");
-            btnDelete.className = "btn btn-danger btn-sm";
+            btnDelete.className = "btn btnDanger btnSm";
             btnDelete.innerText = "Eliminar";
             btnDelete.onclick = () => borrarAnimal(dataAnimal.id);
             

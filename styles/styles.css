@@ -22,7 +22,7 @@ body {
     max-width: 800px;
 }
 
-#login-container {
+#loginContainer {
     max-width: 400px;
     margin-top: 10vh;
 }
@@ -50,44 +50,44 @@ input[type="text"], input[type="password"], select {
     transition: background 0.3s;
 }
 
-.btn-primary, #btnLogin {
+.btnPrimary, #btnLogin {
     background-color: #3498db;
     color: white;
     width: 100%;
 }
 
-.btn-primary:hover, #btnLogin:hover {
+.btnPrimary:hover, #btnLogin:hover {
     background-color: #2980b9;
 }
 
-.btn-secondary {
+.btnSecondary {
     background-color: #95a5a6;
     color: white;
 }
 
-.btn-secondary:hover {
+.btnSecondary:hover {
     background-color: #7f8c8d;
 }
 
-.btn-info {
+.btnInfo {
     background-color: #f39c12;
     color: white;
 }
 
-.btn-info:hover {
+.btnInfo:hover {
     background-color: #d68910;
 }
 
-.btn-danger {
+.btnDanger {
     background-color: #e74c3c;
     color: white;
 }
 
-.btn-danger:hover {
+.btnDanger:hover {
     background-color: #c0392b;
 }
 
-.btn-sm {
+.btnSm {
     padding: 5px 10px;
     font-size: 0.85rem;
     margin-left: 5px;
@@ -108,7 +108,7 @@ input[type="text"], input[type="password"], select {
     color: #7f8c8d;
 }
 
-.admin-panel {
+.adminPanel {
     background-color: #ecf0f1;
     padding: 1.5rem;
     border-radius: 6px;
@@ -116,13 +116,13 @@ input[type="text"], input[type="password"], select {
     border: 1px solid #bdc3c7;
 }
 
-.animal-list {
+.animalList {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.animal-card {
+.animalCard {
     background: #fdfdfd;
     border: 1px solid #e0e0e0;
     padding: 15px;
@@ -133,12 +133,12 @@ input[type="text"], input[type="password"], select {
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
-.animal-card strong {
+.animalCard strong {
     font-size: 1.1rem;
     color: #2c3e50;
 }
 
-.animal-card p {
+.animalCard p {
     font-size: 0.9rem;
     color: #7f8c8d;
     margin-top: 5px;
@@ -158,6 +158,6 @@ input[type="text"], input[type="password"], select {
     color: #fff;
 }
 
-.badge-mamifero { background-color: #8e44ad; }
-.badge-ave { background-color: #3498db; }
-.badge-reptil { background-color: #27ae60; }
+.badgeMamifero { background-color: #8e44ad; }
+.badgeAve { background-color: #3498db; }
+.badgeReptil { background-color: #27ae60; }

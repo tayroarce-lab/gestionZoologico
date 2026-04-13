@@ -1,14 +1,14 @@
 // Manejo de lectura y guardado de usuarios en localStorage
 
-const CLAVE_USUARIOS = "usuarios";
+const claveUsuarios = "usuarios";
 
 export function guardarUsuarios(usuarios) {
-    localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuarios));
+    localStorage.setItem(claveUsuarios, JSON.stringify(usuarios));
 }
 
 // Lee y retorna todos los usuarios
 export function obtenerUsuarios() {
-    const datos = localStorage.getItem(CLAVE_USUARIOS);
+    const datos = localStorage.getItem(claveUsuarios);
     return datos ? JSON.parse(datos) : [];
 }
 
